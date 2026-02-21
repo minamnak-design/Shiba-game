@@ -1,0 +1,122 @@
+body {
+    font-family: 'Helvetica Neue', 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+#game-container {
+    text-align: center;
+}
+
+h1 {
+    color: #5a4638;
+}
+
+#shiba-head {
+    position: relative;
+    width: 400px; /* Adjust width based on image aspect ratio */
+    height: 400px; /* Adjust height based on image aspect ratio */
+    background-image: url('shiba_calm.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin: 20px auto;
+}
+
+#mouth {
+    position: absolute;
+    bottom: 60px; /* Adjust based on your image */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 260px; /* Wider area for teeth */
+    height: 150px; /* Taller area for teeth */
+}
+
+.tooth {
+    position: absolute; /* Allow free placement */
+    width: 13px;
+    height: 17px;
+    background-color: #fff;
+    border: 2px solid #ccc;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+}
+
+.tooth:hover {
+    background-color: #f7f7f7;
+    transform: translateY(-2px);
+}
+
+.tooth.pressed {
+    background-color: #d0d0d0;
+    transform: translateY(2px);
+    cursor: not-allowed;
+}
+
+#message-area {
+    margin-top: 20px;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #d9534f;
+}
+
+#score-area {
+    margin-top: 10px;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #333;
+}
+
+#restart-button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 1em;
+    cursor: pointer;
+    border-radius: 5px;
+    border: none;
+    background-color: #5a4638;
+    color: white;
+    display: none; /* Initially hidden */
+}
+
+#restart-button:hover {
+    background-color: #7c634f;
+}
+
+/* Game Over Style */
+.game-over #shiba-head {
+    background-image: url('shiba_angry.png');
+}
+
+/* Shake animation for game over */
+.shake {
+    animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+@keyframes shake {
+    10%, 90% {
+        transform: translate3d(-1px, 0, 0);
+    }
+    
+    20%, 80% {
+        transform: translate3d(2px, 0, 0);
+    }
+
+    30%, 50%, 70% {
+        transform: translate3d(-4px, 0, 0);
+    }
+
+    40%, 60% {
+        transform: translate3d(4px, 0, 0);
+    }
+}
